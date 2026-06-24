@@ -1,0 +1,28 @@
+// in the node server, first thing we are doing is
+
+// const io = require('socket.io')(8000)
+// => we need a socket io for which we initialize this in the server, then in the 8000 port
+
+// now this io server listens the incoming events,
+// const users = {}; => where the users are coming
+
+// io.on is the socket.io instance which can listen to the so many socket connections
+
+//io.on('connection', socket => {
+  socket.on('new-users-joined', name => {
+  users[socket.id] = name;
+// this code states that when the user join the server, io.on which is a socket.io instance
+// who listen the user connection, then a function is called which is socket.on
+// then socket.on accept an event which said user-joined with a name
+// then they gave a socket.id to the name of the user
+
+socket.broadcast.emit('user-joined', name)
+// so previously the new user joined the server, but in the server their are soo many users
+// already exists, so we need to tell them that new user is joined the chat, therefore
+// socket.broadcast emits the old users a massage that user-joined with a name.
+
+socket.on('send', message => {
+socket.broadcast.emit('receive', {message: message, name: user[socket.id]})
+// when the new user send any message, so apply this broadcast that emits to the others that
+// they receive a message and a name which is given by the socket.id
+
